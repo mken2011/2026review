@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>振り返りとコントロール</title>
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1ea; --panel:#fffdf8; --ink:#1d2433; --sub:#5b6274; --line:#ddd5c4;
+  --accent:#b3541e; --accent-soft:#f3e2d3; --navy:#22304d; --gold:#a97c1f;
+  --good:#2e6b4f; --chip:#ece5d5;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14171f; --panel:#1c2029; --ink:#ece7db; --sub:#a7adbc; --line:#333947;
+    --accent:#e08a4e; --accent-soft:#33251a; --navy:#a9bce0; --gold:#d3a94e; --good:#6fc49b; --chip:#262b37; }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.85;font-size:16px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 90px}
+h1,h2,h3{font-family:"Shippori Mincho",serif;line-height:1.45}
+a{color:var(--accent)}
+section{margin-top:56px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:22px}
+.sec-head .no{font-family:"Shippori Mincho",serif;color:var(--accent);font-weight:800;font-size:15px}
+.sec-head h2{font-size:26px;font-weight:800}
+.sec-head p{color:var(--sub);font-size:13.5px;margin-left:auto;text-align:right}
+.hero{padding:52px 0 8px}
+.hero .date{color:var(--sub);font-size:13px;letter-spacing:.12em}
+.hero h1{font-size:clamp(30px,6vw,46px);font-weight:800;margin:10px 0 14px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{color:var(--sub);max-width:640px}
+.order{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.order .step{background:#22304d;color:#f4f1ea;border-radius:14px;padding:20px 18px}
+@media(prefers-color-scheme:dark){.order .step{background:#232b3d;color:#ece7db}}
+.order .step b{font-family:"Shippori Mincho",serif;font-size:20px;display:block}
+.order .step span{font-size:13px;opacity:.85;line-height:1.7;display:block;margin-top:4px}
+.order .step .n{font-size:12px;letter-spacing:.2em;color:#d3a94e;font-weight:700;opacity:1}
+.rule-note{margin-top:14px;background:var(--accent-soft);border-radius:12px;padding:14px 18px;font-weight:700}
+.rule-note small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.assure{margin-top:34px;background:var(--panel);border:1.5px solid var(--accent);border-radius:20px;padding:32px 30px}
+.assure .q{color:var(--sub);font-size:14px;letter-spacing:.08em}
+.assure h2{font-size:clamp(32px,6vw,48px);font-weight:800;margin:6px 0 10px}
+.assure h2 em{font-style:normal;color:var(--accent)}
+.assure .why{color:var(--sub);max-width:660px}
+.evidence{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.evidence div{background:var(--accent-soft);border-radius:14px;padding:16px 18px}
+.evidence b{display:block;font-family:"Shippori Mincho",serif;font-size:17px}
+.evidence span{font-size:13.5px;color:var(--sub);line-height:1.7;display:block;margin-top:2px}
+.affirm{margin-top:24px;border-top:1px dashed var(--line);padding-top:22px;text-align:center}
+.affirm .label{font-size:12px;letter-spacing:.18em;color:var(--gold);font-weight:900}
+.affirm blockquote{font-family:"Shippori Mincho",serif;font-size:clamp(21px,4.5vw,30px);font-weight:700;line-height:1.6;margin:10px auto 6px;max-width:620px;min-height:2.6em;display:flex;align-items:center;justify-content:center}
+.affirm .src{color:var(--sub);font-size:13px;min-height:1.8em}
+.affirm button{font:inherit;font-weight:900;font-size:15px;margin-top:14px;padding:13px 28px;min-height:50px;border-radius:999px;border:none;background:var(--accent);color:#fff;cursor:pointer}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.principles div{border-top:2px solid var(--ink);padding-top:12px}
+.principles b{font-family:"Shippori Mincho",serif;font-size:16.5px;display:block}
+.principles span{font-size:13.5px;color:var(--sub);line-height:1.75;display:block;margin-top:4px}
+.assure .read30{margin-top:24px;background:#22304d;color:#f4f1ea;border-radius:14px;padding:20px 22px;font-family:"Shippori Mincho",serif;font-size:16.5px;line-height:2}
+@media(prefers-color-scheme:dark){.assure .read30{background:#232b3d;color:#ece7db}}
+.assure .read30 small{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:12px;letter-spacing:.14em;color:#d3a94e;font-weight:700}
+.states{display:flex;flex-wrap:wrap;gap:10px}
+.states button{font:inherit;font-weight:700;font-size:15px;padding:12px 20px;min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.states button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.prescription{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.prescription h3{font-size:20px;margin-bottom:6px}
+.prescription .why{color:var(--sub);font-size:14px;margin-bottom:16px}
+.prescription ol{list-style:none;counter-reset:s}
+.prescription ol li{counter-increment:s;padding:12px 0 12px 48px;position:relative;border-top:1px dashed var(--line)}
+.prescription ol li:first-child{border-top:none}
+.prescription ol li::before{content:counter(s);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:900;display:flex;align-items:center;justify-content:center}
+.prescription .dont{margin-top:14px;font-size:14px;color:var(--sub)}
+.prescription .dont b{color:var(--accent)}
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl{position:relative;padding:10px 0}
+.tl::before{content:"";position:absolute;left:-26px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.tl .m{font-family:"Shippori Mincho",serif;font-weight:800;font-size:17px}
+.tl .m span{color:var(--accent);margin-right:10px}
+.tl p{color:var(--sub);font-size:14.5px;max-width:700px}
+.tl.key .m{font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p,.card li{font-size:14.5px;color:var(--sub)}
+.card ul{list-style:none}
+.card li{padding:5px 0 5px 18px;position:relative}
+.card li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+.card .quote{font-family:"Shippori Mincho",serif;color:var(--ink);font-size:16px;margin-top:10px}
+.wide{grid-column:1/-1}
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dd .card h3 .tag{font-size:12px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;letter-spacing:.1em;padding:3px 10px;border-radius:999px;vertical-align:2px;margin-right:8px}
+.tag.do{background:var(--good);color:#fff}
+.tag.dont{background:var(--accent);color:#fff}
+.rules{list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rules li{display:flex;gap:16px;padding:16px 22px;border-top:1px solid var(--line);align-items:baseline}
+.rules li:first-child{border-top:none}
+.rules .rno{font-family:"Shippori Mincho",serif;font-weight:800;color:var(--accent);min-width:34px}
+.rules b{display:block}
+.rules span{color:var(--sub);font-size:14px}
+.gh{background:#22304d;color:#eef0f6;border-radius:18px;padding:28px}
+@media(prefers-color-scheme:dark){.gh{background:#1d2436}}
+.gh h3{font-size:21px;margin-bottom:8px}
+.gh p{font-size:14.5px;opacity:.88;max-width:620px}
+.gh .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.gh button{font:inherit;font-weight:900;font-size:15px;padding:14px 24px;min-height:50px;border-radius:12px;border:none;cursor:pointer;background:#f4f1ea;color:#1d2433}
+.gh button.secondary{background:transparent;color:#f4f1ea;border:1.5px solid rgba(244,241,234,.5)}
+.gh .done{margin-top:14px;font-weight:700;color:#9fd8bb;display:none}
+.gh ol{margin:16px 0 0 20px;font-size:14px;opacity:.88}
+footer{margin-top:64px;color:var(--sub);font-size:13px;border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:640px){
+  .order{grid-template-columns:1fr}
+  .evidence,.principles{grid-template-columns:1fr}
+  .assure{padding:24px 20px}
+  .grid,.dd{grid-template-columns:1fr}
+  .sec-head p{display:none}
+  .prescription,.card,.gh{padding:20px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="date">2026-12-31 更新 ／ 振り返りとコントロール</p>
+  <h1>忘れても、<em>ここに戻ればいい。</em></h1>
+  <p class="lead">2026年の振り返りと、感情・お金・仕事のコントロールの仕方を一か所にまとめた場所。僕も、AIも忘れる。だから順番を固定して、ここに置く。</p>
+  <div class="order">
+    <div class="step"><span class="n">STEP 1</span><b>あるもの3つ</b><span>残高、着金済み、仕事、帰る場所、決まっている予定。具体的に3つ挙げる。</span></div>
+    <div class="step"><span class="n">STEP 2</span><b>数字1つ</b><span>その日の計算に必要な数字を1つだけ見る。全部は見ない。</span></div>
+    <div class="step"><span class="n">STEP 3</span><b>今日の一手</b><span>今日やることを1つだけ決める。それ以外は明日に回す。</span></div>
+  </div>
+  <p class="rule-note">不安が強いときは、不足の計算より先に「あるものを見る」。
+    <small>2026-12-31 本人指摘で固定したルール。順番を入れ替えない。</small></p>
+</header>
+
+<section class="assure" id="daijoubu" aria-label="絶対大丈夫">
+  <p class="q">「僕は絶対大丈夫ですか」への答え</p>
+  <h2>絶対、<em>大丈夫。</em></h2>
+  <p class="why">根拠のない励ましじゃない。何も問題が起きないという意味でもない。問題が起きても、あなたはこれまで何度も立て直してきた。その事実が根拠。今日の不安は、未来の予言じゃなくて、今しんどいというサイン。</p>
+  <div class="evidence">
+    <div><b>仕事で認められた</b><span>派遣先で「電話対応回数が誰よりも多く助かっている」と目を見て感謝され、声・勤怠・優秀さを褒められた（2026-12-28）。</span></div>
+    <div><b>次が決まっている</b><span>転職応募35件、TalentX 1次面接が2027-01-07に確定。止まっているんじゃなく、進んでいる途中。</span></div>
+    <div><b>続けてきたものがある</b><span>外大LABOは2019年から、累計150名以上。講演会も2回やり切った。続けた実績は消えない。</span></div>
+    <div><b>高く売れた実績がある</b><span>コンサル¥400,000、英会話¥550,000など。数百万稼いだことがある人を、小さく見積もらない。</span></div>
+    <div><b>帰る場所と人がいる</b><span>実家に帰れば落ち着く。会いたい人が生きている。家がある。仕事がある。</span></div>
+    <div><b>今日も片付けた</b><span>FACTの入金を確認し、ばぬかさんへの支払いも終えた。不安な日でも、やることはやれている。</span></div>
+  </div>
+
+  <div class="affirm">
+    <p class="label">不安な時に読む一文</p>
+    <blockquote id="affirmText"></blockquote>
+    <p class="src" id="affirmSrc"></p>
+    <button type="button" id="affirmBtn">もう一文読む</button>
+  </div>
+
+  <div class="principles">
+    <div><b>不安は予言じゃない</b><span>不安が強い日は、判断が下振れする日。大きな結論は出さない。寝て、明日もう一度見る。</span></div>
+    <div><b>比較は材料が偏っている</b><span>人の成功は表側だけ見える。自分の裏側と比べない。比べるなら、去年の自分と。</span></div>
+    <div><b>人生は今日の一手で進む</b><span>全部を解決しなくていい。あるもの3つ、数字1つ、今日の一手。それを積めば景色は変わる。</span></div>
+  </div>
+
+  <p class="read30"><small>30秒で読む文（朝と、不安が強い時に）</small>
+  僕は大丈夫。仕事があって、帰る場所があって、認めてくれる人がいる。2026年は種を蒔いた年で、辞めることも失敗も撤退も種だった。できないことができるようになるのが、僕の楽しさ。今日は一手だけ決めればいい。</p>
+</section>
+
+<section id="now">
+  <div class="sec-head"><span class="no">01</span><h2>今の状態から引く対処</h2><p>状態を選ぶと、やることが出る</p></div>
+  <div class="states" id="states"></div>
+  <div class="prescription" id="rx"></div>
+</section>
+
+<section id="review">
+  <div class="sec-head"><span class="no">02</span><h2>2026年の振り返り</h2><p>種を蒔いた年。辞めることも、失敗も、撤退も種だった</p></div>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<section id="themes">
+  <div class="sec-head"><span class="no">03</span><h2>テーマ別の現在地</h2><p>2026-12-31時点</p></div>
+  <div class="grid">
+    <div class="card"><h3>キャリア</h3>
+      <p>派遣（SBI証券コールセンター）で評価された。「電話対応回数が誰よりも多く助かっている」と目を見て感謝され、声・勤怠・優秀さを褒められた（12-28）。不安な時の支えとして、具体的に思い出す。</p>
+      <p style="margin-top:8px">転職は応募35件、書類選考中8件、TalentX 1次面接が2027-01-07に確定。軸は事業運営・業務改善・営業推進を横断して仕組みを作ること。肩書きより中身と3年後の市場価値。</p></div>
+    <div class="card"><h3>外大LABO</h3>
+      <p>2019年から運営、累計150名以上。方向は「仕組み化して講師チームで回す」。短期集中サポート¥49,800（英作文添削4回・歴史論述添削2回・面談30分×2回）を標準化した。</p>
+      <p style="margin-top:8px">目標は2027-01-31までに新規売上¥200,000・4件成約（残り¥192,000）。共通テスト終了直後が最大のセールスタイミング。材料は事前に準備する。</p></div>
+    <div class="card"><h3>人間関係</h3>
+      <p>つながりと信用は築きたい。でも主体性や価値観を犠牲にして誰かのビジョンに従いたくなかった。喧嘩ではなく、その葛藤でコミュニティを離れた。目指すのは組織に耐えることではなく、主体性を保って協働すること。</p>
+      <p class="quote">「自分の余計に素直に動くのが1番幸せ」</p></div>
+    <div class="card"><h3>講演会</h3>
+      <p>6月6日 MOVEday（約172名、売上約135万円・経費約144万円で赤字見込み）と、11月14日の自分名義の講演会。やって良かった挑戦で、来年もやって良い。</p>
+      <p style="margin-top:8px">ほぼ実現した理由は「誰かと決めたこと」と「シンプルさ」。目標の立て方の証拠。</p></div>
+    <div class="card"><h3>健康・回復</h3>
+      <p>回復は感情コントロールと並ぶ2026年のテーマ。睡眠23:30〜06:30と食事は崩さない。実家に帰ると落ち着く。銭湯はお湯がサウナより好き。映画は感動・サスペンス・アクション。</p>
+      <p style="margin-top:8px">体重72kg（11-29）→60kg目標、フルマラソン。歯周病対策でフロス毎晩22:30。</p></div>
+    <div class="card"><h3>内面・本音の理想</h3>
+      <p>本当は営業も就職もしたくない。寝ている間にもお金が「チャリンチャリン」と入り、月50万円ほどが何も考えずに入り、旅や勉強など好きなことをして、高いもの・好きなもの・食べたいものを選んで健康的に暮らせる未来。1億円一括ではない。</p>
+      <p style="margin-top:8px">この本音は綺麗に整えたり即判定したりせず、そのまま残す。営業・就職は手段。</p></div>
+  </div>
+</section>
+
+<section id="manual">
+  <div class="sec-head"><span class="no">04</span><h2>取り扱い説明</h2><p>AIも、未来の僕も、これを読む</p></div>
+  <div class="grid">
+    <div class="card wide"><h3>特徴</h3>
+      <ul>
+        <li>書く人ではなく「回す人」。月150本規模の制作運営・5名体制、原価管理、価格設計、AIライティング設定をやってきた</li>
+        <li>高単価を売った実績がある（コンサル¥400,000、英会話¥550,000、ウェブマーケ¥300,000、AIスクール¥400,000）。小さく見積もらない</li>
+        <li>楽しいこと＝「できないことができるようになること」。空虚な知的談義、ただ飲むだけの場、うちわノリ、気を使うことが苦手</li>
+        <li>高いもの・良いものへの憧れは本物の価値観。贅沢が手に届くと信じられることが行動の燃料</li>
+        <li>苦しんでいるテーマ（感情処理・人間関係・自己理解・勉強）で稼ぎたい。不労所得の最初は映画感想noteとお金の返済ノート</li>
+      </ul></div>
+  </div>
+  <div class="dd" style="margin-top:14px">
+    <div class="card"><h3><span class="tag do">DO</span>やってほしいこと</h3>
+      <ul>
+        <li>成功前提で接する。不安が強い時ほど強く、事実は正直に</li>
+        <li>承認を具体的に。行動・日付・数字・あるものを、不足より先に言う</li>
+        <li>決めて出す。一案に絞り、拒否権だけ残す。決定は番号付きで一括提示</li>
+        <li>曖昧なタスクは細分化する。できないものは「保留／タスク化されていない」と明示</li>
+        <li>未完了は同日中に何度も確認し、「完了」と言うまで次を実行しない</li>
+        <li>意図が明確なら、説明より先に作り始める</li>
+      </ul></div>
+    <div class="card"><h3><span class="tag dont">DON'T</span>やってほしくないこと</h3>
+      <ul>
+        <li>やること一覧を長く並べること。優先順位を決めて切り、投げつけない</li>
+        <li>「見送る」と決めたものを再び持ち出すこと</li>
+        <li>捏造。実績・数字・希少性・社会的証明を作らない</li>
+        <li>本音を綺麗に整えること、説教すること、すぐ商品化すること</li>
+        <li>選択肢を並べて選ばせること。条件が多すぎると凍る</li>
+        <li>千尋（彼女）とちひろを混同すること。別人</li>
+      </ul></div>
+  </div>
+  <div class="grid" style="margin-top:14px">
+    <div class="card"><h3>目標の立て方</h3>
+      <ul>
+        <li>年間目標は忘れる。3ヶ月・四半期で3つまで</li>
+        <li>誰かと決めて、シンプルにする（講演会とフルマラソンが証拠）</li>
+        <li>単線化。前に進む挑戦は一つ。新しい「やらなきゃ」は保留箱へ、日曜夜のレビューでのみ昇格</li>
+        <li>皆既日食2027-08-02（エジプト／ルクソール）は絶対行きたい。彼女＋友人1人の3人で</li>
+      </ul></div>
+    <div class="card"><h3>お金との向き合い方</h3>
+      <ul>
+        <li>最悪は「支払いができなくなること」。その回避が最優先</li>
+        <li>床＝必須支払い＋生活費＋クッション。ピッタリにしない</li>
+        <li>「大丈夫」は日付ごとの確定／見込み／未確認を分けてから言う。月合計で合っていても、日付の谷で足りなければ足りない</li>
+        <li>残高は古い数字で計画しない。その日の分だけ新しく聞く</li>
+        <li>セゾンは必ず銀行振込。口座振替にしない</li>
+      </ul></div>
+    <div class="card wide"><h3>人間関係の3つの問い（回答は未確定）</h3>
+      <ul>
+        <li>対等なパートナーとして裁量を与えられていたら、残りたかったか</li>
+        <li>貢献を明確に認められていたら、もっと貢献したかったか</li>
+        <li>誰かのビジョン実現に力を使いたいのか、自分のビジョンのために仲間と力を合わせたいのか</li>
+      </ul>
+      <p style="margin-top:10px">希望は言葉にせず期待しない。本音を1文で伝える。発信は困っている人を見る。千尋の反応を見て止まらない（2026-12-31の気づき）。</p></div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="sec-head"><span class="no">05</span><h2>固定ルール</h2><p>忘れやすいものだけ</p></div>
+  <ol class="rules" id="ruleList"></ol>
+</section>
+
+<section id="github">
+  <div class="sec-head"><span class="no">06</span><h2>GitHubに貼れる形</h2><p>このページの全文Markdown</p></div>
+  <div class="gh">
+    <h3>README.md として、そのまま貼れる</h3>
+    <p>このページの内容をMarkdownにしたもの。コピーしてGitHubリポジトリのREADME.mdに貼るか、ファイルとしてダウンロードして追加する。更新したら、ここから取り直す。</p>
+    <div class="btns">
+      <button id="copyMd" type="button">Markdownをコピー</button>
+      <button id="dlMd" type="button" class="secondary">README.md をダウンロード</button>
+    </div>
+    <p class="done" id="copyDone">コピーしました。GitHubのREADME.mdに貼ってください。</p>
+    <ol>
+      <li>GitHubでリポジトリを開く（なければ新規作成）</li>
+      <li>README.md を開いて編集、または「Add file」→「Create new file」で README.md を作る</li>
+      <li>コピーしたMarkdownを貼ってコミットする</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  根拠：2026年振り返り統合文書（カレンダー1,593件・各AI・LINE照合、2026-12-30）と取り扱い説明書（2026-12-31）。推測や診断は入れない。分からないことは未確定と書く。<br>
+  未確定：四半期目標3つ、結婚相手選びの基準、皆既日食の資金計画とツアー／個人手配の選択、自己理解分析への回答。
+</footer>
+</div>
+
+<script>
+var STATES=[
+ {id:"anxious",label:"不安が強い",title:"あるものを見る。それが先。",
+  why:"不足の計算から入ると、不安は増える。順番は固定する。",
+  steps:["あるもの3つを具体的に挙げる（残高、着金済み、仕事、帰る場所、決まっている予定）","数字を1つだけ見る。その日の計算に必要なものだけ","今日の一手を1つ決める。それ以外は明日に回す"],
+  dont:"不足額の全計算、将来全体の心配、やること一覧の列挙。"},
+ {id:"money",label:"お金が怖い",title:"谷の日付を名指しする。",
+  why:"怖さの正体は「いつ、いくら足りないか分からない」こと。日付で切ると小さくなる。",
+  steps:["あるもの3つ（残高、着金済み、支払い済み）を先に見る","直近の支払いを日付ごとに並べ、確定／見込み／未確認を分ける","一番厳しい日（谷）と、その前に入る着金を分けて示す","今日やる支払い行動を1つだけ決める"],
+  dont:"月合計だけで「大丈夫」と言うこと。古い残高で計算すること。"},
+ {id:"jealous",label:"嫉妬・比較が出た",title:"説教しない。願いを名指しする。",
+  why:"嫉妬の下には「人が集まること」「すごいと言われること」への願いがある。",
+  steps:["嫉妬を生のまま受け止める。綺麗に整えない","下にある願いを1つ名指しする","自分の次の一歩を1つ決める。スクロールより実接触"],
+  dont:"説教、比較の材料集め、相手の不幸を願う自分への自己否定。"},
+ {id:"tired",label:"しんどい・迷う",title:"戦略を止める。小さいことを決める。",
+  why:"消耗している時にKPIの圧をかけると折れる。回復も計画の一部。",
+  steps:["戦略・KPIの話を止める","小さいことを1つだけ決める（食事、風呂、寝る時刻）","残りは保留箱へ。睡眠23:30を守る"],
+  dont:"大きな決断、目標の見直し、夜に思考を回し続けること。"},
+ {id:"afraid",label:"送るのが怖い",title:"1案に決めて、拒否権だけ持つ。",
+  why:"判定される場面が怖い。選択肢が多いほど凍る。",
+  steps:["文面を1案に決めて出す","答えは「送る／直す」の二択だけ","送ったら結果は追わない。次の一手へ"],
+  dont:"選択肢を並べること、完璧な文面を目指して止まること。"},
+ {id:"stuck",label:"できる気がしない",title:"一歩を15分以内に小さくする。",
+  why:"ブロックの形は「うまくいく気がしない、やってダメだったらどうしよう」。",
+  steps:["床の数字を示す（最悪でも守れるライン）","一歩を15分以内に小さくし、下振れがほぼゼロの形にする","過去の実績を具体的に思い出す（高単価の成約、職場の評価）"],
+  dont:"小さく見積もること、大きな計画を先に立てること。"},
+ {id:"end",label:"もう終わりにしたい",title:"数字より先に、気持ちに留まる。",
+  why:"この言葉は毎回真剣に扱う。区別は本人に聞いて確認する。",
+  steps:["plainに聞く。「自分を傷つけるつもりか」","はい／不明なら、近くの人・緊急の助けを勧める","仕事の話で「解決した」ことにしない"],
+  dont:"数字やタスクで上書きすること、流すこと。"}
+];
+var MONTHS=[
+ ["1月","外大コンテンツ最優先・月50万円安定を掲げた。仲間と講演への使命感。引越しで残高不安も始まった。",0],
+ ["2月","お金の不安が前面に。リハゴリとWorld Standardを終了し、外大は手離れ×キャッシュ優先へ。",0],
+ ["3月","自社コンテンツ発信を検証。カレンダー235件で最多。SNS集客はリスト0、アポ0の現実も見えた。",0],
+ ["4月","大阪3daysのリーダー。サク記事OEM契約。判断軸（自己投資・未来の柱・キャッシュ・資産）を言語化。",0],
+ ["5月","MOVEday準備が本格化。クルーから「やっていることが見えない」と直接言われ、強いダメージと共有の学び。",0],
+ ["6月","6月6日 MOVEday共催・登壇（約172名）。売上約135万円・経費約144万円。月末にコミュニティと線引きし「自分の名前で勝負」と決めた。",1],
+ ["7月","独立宣言。「自分の名前で戦う」。HOL集客と外大LABO導線づくり。バンジージャンプにも挑戦。",0],
+ ["8月","「無意識に諦めている」気づきとアンチビジョン。結果を見る怖さと向き合った。",0],
+ ["9月","11月14日講演を「本丸」に。資金繰りが緊急課題となり、9月26日に任意整理をほぼ決断。",1],
+ ["10月","資金繰りと選択と集中。やることを絞り始めた。",0],
+ ["11月","11月14日、自分名義の講演会。Museと出会い（11-19）、外大LABO指導の具体化と生活基盤整備へ。派遣開始。",1],
+ ["12月","単線化・保留箱・収入最大化へ切替。派遣で評価され、TalentX面接が決まった。「帰る場所がある／会いたい人が生きてる／家がある／仕事がある」とメモした。",1]
+];
+var RULES=[
+ ["あるものが先","不安が強いときは、不足の計算より先にあるもの3つ → 数字1つ → 今日の一手。"],
+ ["曖昧なタスクを出さない","行動しやすい粒度に細分化する。できないものは「保留／タスク化されていない」と明示する。"],
+ ["未完了を確認し続ける","同日中に何度も確認し、本人が「完了」と言うまで次を実行しない（緊急時を除く）。"],
+ ["単線化","前に進む挑戦は一つ。新しい「やらなきゃ」は保留箱へ、日曜夜のレビューでのみ昇格。"],
+ ["決めて出す","選択肢を並べない。一案に絞り、拒否権だけ渡す。決定は番号付きで一括提示。"],
+ ["キャッシュフローは日付で見る","確定／見込み／未確認を分け、谷の日付を名指しする。古い残高で計画しない。"],
+ ["セゾンは銀行振込","口座振替にしない。2026-12-04「これ絶対覚えて欲しい」。"],
+ ["睡眠と食事を崩さない","23:30〜06:30固定。崩れそうな日は他の予定を切る。フロスは22:30。"],
+ ["本音を1文で伝える","希望を言葉にせず期待しない。発信は困っている人を見る。"],
+ ["小さく見積もらない","数百万稼いだ実績がある前提で価格と目標を出す。"]
+];
+var AFFIRMS=[
+ ["僕は絶対、大丈夫。問題が起きても、立て直してきた実績がある。","2026-12-31、ここに固定した答え"],
+ ["自分の余計に素直に動くのが1番幸せ。","本人の言葉"],
+ ["辞めることも、失敗も、撤退も、全部種だった。","2026年の振り返り"],
+ ["できないことができるようになる。それが僕の楽しさ。","本人の言葉"],
+ ["小さく見積もらない。僕は数百万稼げる人だった。","2026-12-03 本人の指示"],
+ ["あるものを見る。不足の計算は、その後でいい。","2026-12-31 本人指摘のルール"],
+ ["希望は言葉にせず期待しない。本音を1文で伝える。","2026-12-31の気づき"],
+ ["今日は一手だけ決めればいい。全部は解決しなくていい。","単線化のルール"],
+ ["誰かと決めて、シンプルにすれば、ほぼ実現する。","講演会とフルマラソンの証拠"],
+ ["不安は未来の予言じゃない。今しんどいというサイン。","だから大きな結論は明日に回す"]
+];
+var affirmIdx=0;
+function renderAffirm(){
+  document.getElementById('affirmText').textContent='「'+AFFIRMS[affirmIdx][0]+'」';
+  document.getElementById('affirmSrc').textContent=AFFIRMS[affirmIdx][1];
+}
+renderAffirm();
+document.getElementById('affirmBtn').addEventListener('click',function(){
+  affirmIdx=(affirmIdx+1)%AFFIRMS.length; renderAffirm();
+});
+var statesEl=document.getElementById('states'), rxEl=document.getElementById('rx');
+STATES.forEach(function(s,i){
+  var b=document.createElement('button');b.type='button';b.textContent=s.label;
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.addEventListener('click',function(){
+    statesEl.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    b.setAttribute('aria-pressed','true'); renderRx(s);
+  });
+  statesEl.appendChild(b);
+});
+function renderRx(s){
+  rxEl.innerHTML='<h3>'+s.title+'</h3><p class="why">'+s.why+'</p><ol>'+
+    s.steps.map(function(t){return '<li>'+t+'</li>'}).join('')+
+    '</ol><p class="dont"><b>やらない：</b>'+s.dont+'</p>';
+}
+renderRx(STATES[0]);
+document.getElementById('timeline').innerHTML=MONTHS.map(function(m){
+  return '<div class="tl'+(m[2]?' key':'')+'"><p class="m"><span>2026</span>'+m[0]+'</p><p>'+m[1]+'</p></div>';
+}).join('');
+document.getElementById('ruleList').innerHTML=RULES.map(function(r,i){
+  return '<li><span class="rno">'+(i+1)+'</span><div><b>'+r[0]+'</b><span>'+r[1]+'</span></div></li>';
+}).join('');
+function buildMarkdown(){
+  var L=[];
+  L.push('# 振り返りとコントロール','');
+  L.push('> 忘れても、ここに戻ればいい。','');
+  L.push('2026年の振り返りと、感情・お金・仕事のコントロールの仕方を一か所にまとめた場所。僕も、AIも忘れる。だから順番を固定して、ここに置く。','');
+  L.push('最終更新：2026-12-31','');
+  L.push('## 感情コントロールの順番（固定）','');
+  L.push('不安が強いときは、不足の計算より先に「あるものを見る」。','');
+  L.push('1. **あるもの3つ** — 残高、着金済み、仕事、帰る場所、決まっている予定。具体的に3つ挙げる。');
+  L.push('2. **数字1つ** — その日の計算に必要な数字を1つだけ見る。');
+  L.push('3. **今日の一手** — 今日やることを1つだけ決める。それ以外は明日に回す。','');
+  L.push('## 絶対、大丈夫。','');
+  L.push('根拠のない励ましじゃない。何も問題が起きないという意味でもない。問題が起きても、立て直してきた実績がある。それが根拠。今日の不安は、未来の予言じゃなくて、今しんどいというサイン。','');
+  L.push('- **仕事で認められた** — 派遣先で「電話対応回数が誰よりも多く助かっている」と感謝され、声・勤怠・優秀さを褒められた（2026-12-28）');
+  L.push('- **次が決まっている** — 転職応募35件、TalentX 1次面接が2027-01-07に確定');
+  L.push('- **続けてきたものがある** — 外大LABOは2019年から累計150名以上、講演会も2回やり切った');
+  L.push('- **高く売れた実績がある** — コンサル¥400,000、英会話¥550,000など。小さく見積もらない');
+  L.push('- **帰る場所と人がいる** — 実家、家、仕事、会いたい人が生きている','');
+  L.push('### 不安な時に読む一文','');
+  AFFIRMS.forEach(function(a){L.push('- 「'+a[0]+'」（'+a[1]+'）')});
+  L.push('','### 3つの原則','');
+  L.push('- **不安は予言じゃない** — 不安が強い日に大きな結論を出さない。寝て、明日もう一度見る');
+  L.push('- **比較は材料が偏っている** — 人の表側と自分の裏側を比べない。比べるなら去年の自分と');
+  L.push('- **人生は今日の一手で進む** — あるもの3つ、数字1つ、今日の一手。それを積めば景色は変わる','');
+  L.push('> 僕は大丈夫。仕事があって、帰る場所があって、認めてくれる人がいる。2026年は種を蒔いた年で、辞めることも失敗も撤退も種だった。できないことができるようになるのが、僕の楽しさ。今日は一手だけ決めればいい。','');
+  L.push('## 状態別の対処','');
+  STATES.forEach(function(s){
+    L.push('### '+s.label,'');
+    L.push('**'+s.title+'** '+s.why,'');
+    s.steps.forEach(function(t,i){L.push((i+1)+'. '+t)});
+    L.push('','- やらない：'+s.dont,'');
+  });
+  L.push('## 2026年の振り返り','');
+  L.push('種を蒔いた年。辞めることも、失敗も、撤退も種だった。','');
+  MONTHS.forEach(function(m){L.push('- **'+m[0]+'** '+m[1])});
+  L.push('','## テーマ別の現在地（2026-12-31時点）','');
+  L.push('### キャリア','派遣（SBI証券コールセンター）で評価された。「電話対応回数が誰よりも多く助かっている」と感謝され、声・勤怠・優秀さを褒められた（12-28）。転職は応募35件、TalentX 1次面接が2027-01-07に確定。軸は事業運営・業務改善・営業推進を横断して仕組みを作ること。','');
+  L.push('### 外大LABO','2019年から運営、累計150名以上。方向は「仕組み化して講師チームで回す」。短期集中サポート¥49,800を標準化。目標は2027-01-31までに新規売上¥200,000・4件成約（残り¥192,000）。共通テスト終了直後が最大のセールスタイミング。','');
+  L.push('### 人間関係','つながりと信用は築きたい。でも主体性を犠牲にして誰かのビジョンに従いたくなかった。目指すのは主体性を保って協働すること。「自分の余計に素直に動くのが1番幸せ」。','');
+  L.push('### 講演会','6月6日 MOVEday（約172名）と11月14日の自分名義の講演会。やって良かった挑戦で、来年もやって良い。ほぼ実現した理由は「誰かと決めたこと」と「シンプルさ」。','');
+  L.push('### 健康・回復','回復は感情コントロールと並ぶテーマ。睡眠23:30〜06:30と食事は崩さない。実家に帰ると落ち着く。銭湯はお湯、映画は感動・サスペンス・アクション。体重72kg→60kg目標、フロス毎晩22:30。','');
+  L.push('### 内面・本音の理想','本当は営業も就職もしたくない。寝ている間にもお金が「チャリンチャリン」と入り、月50万円ほどが何も考えずに入り、旅や勉強など好きなことをして健康的に暮らせる未来。この本音は綺麗に整えず、そのまま残す。営業・就職は手段。','');
+  L.push('## 取り扱い説明','');
+  L.push('### 特徴','- 書く人ではなく「回す人」。月150本規模の制作運営・5名体制、原価管理、価格設計','- 高単価を売った実績がある（コンサル¥400,000、英会話¥550,000、ウェブマーケ¥300,000、AIスクール¥400,000）。小さく見積もらない','- 楽しいこと＝「できないことができるようになること」','- 高いもの・良いものへの憧れは本物の価値観。行動の燃料','- 苦しんでいるテーマ（感情処理・人間関係・自己理解・勉強）で稼ぎたい。不労所得の最初は映画感想noteとお金の返済ノート','');
+  L.push('### やってほしいこと','- 成功前提で接する。不安が強い時ほど強く、事実は正直に','- 承認を具体的に。行動・日付・数字・あるものを、不足より先に言う','- 決めて出す。一案に絞り、拒否権だけ残す','- 曖昧なタスクは細分化する。できないものは「保留／タスク化されていない」と明示','- 未完了は同日中に何度も確認し、「完了」と言うまで次を実行しない','- 意図が明確なら、説明より先に作り始める','');
+  L.push('### やってほしくないこと','- やること一覧を長く並べること','- 「見送る」と決めたものを再び持ち出すこと','- 捏造。実績・数字・希少性・社会的証明を作らない','- 本音を綺麗に整えること、説教すること、すぐ商品化すること','- 選択肢を並べて選ばせること。条件が多すぎると凍る','- 千尋（彼女）とちひろを混同すること。別人','');
+  L.push('### 目標の立て方','- 年間目標は忘れる。3ヶ月・四半期で3つまで','- 誰かと決めて、シンプルにする','- 単線化。新しい「やらなきゃ」は保留箱へ、日曜夜のレビューでのみ昇格','- 皆既日食2027-08-02（エジプト／ルクソール）は絶対行きたい。彼女＋友人1人の3人で','');
+  L.push('### お金との向き合い方','- 最悪は「支払いができなくなること」。その回避が最優先','- 床＝必須支払い＋生活費＋クッション','- 「大丈夫」は日付ごとの確定／見込み／未確認を分けてから言う','- 残高は古い数字で計画しない','- セゾンは必ず銀行振込','');
+  L.push('### 人間関係の3つの問い（回答は未確定）','1. 対等なパートナーとして裁量を与えられていたら、残りたかったか','2. 貢献を明確に認められていたら、もっと貢献したかったか','3. 誰かのビジョン実現に力を使いたいのか、自分のビジョンのために仲間と力を合わせたいのか','');
+  L.push('希望は言葉にせず期待しない。本音を1文で伝える。発信は困っている人を見る。','');
+  L.push('## 固定ルール','');
+  RULES.forEach(function(r,i){L.push((i+1)+'. **'+r[0]+'** — '+r[1])});
+  L.push('','---','','根拠：2026年振り返り統合文書（カレンダー1,593件・各AI・LINE照合、2026-12-30）と取り扱い説明書（2026-12-31）。推測や診断は入れない。未確定：四半期目標3つ、結婚相手選びの基準、皆既日食の資金計画。','');
+  return L.join('\n');
+}
+document.getElementById('copyMd').addEventListener('click',function(){
+  var md=buildMarkdown(), done=document.getElementById('copyDone');
+  function ok(){done.style.display='block';done.textContent='コピーしました。GitHubのREADME.mdに貼ってください。';}
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=md;document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy');ok();}catch(e){done.style.display='block';done.textContent='コピーできませんでした。ダウンロードを使ってください。';}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(md).then(ok).catch(fallback);
+  }else fallback();
+});
+document.getElementById('dlMd').addEventListener('click',function(){
+  var blob=new Blob([buildMarkdown()],{type:'text/markdown;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='README.md';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+});
+</script>
+</body>
+</html>
+
